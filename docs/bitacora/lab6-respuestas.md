@@ -49,7 +49,7 @@ SPFILE 250 con ISSPECIFIED TRUE; memoria 200; sin RESET, el próximo arranque le
 
 db_files no estaba fijado (FALSE); processes sí aparece como *.processes=200; RESET borra lo fijado, no devuelve un valor concreto
 
-**Evidencia:** `script/20261123T171210Z_02-parametros.script.log` y `config/20261123T171320Z_02-init_desde_spfile.ora.txt`
+**Evidencia:** `script/20261123T171210Z_02-parametros.script.log` y `config/20261123T171320Z_02-init_desde_spfile.ora.txt.txt`
 
 #### 5. Reinicio sin estado guardado
 
@@ -267,7 +267,7 @@ Rellena la letra y la Parte del laboratorio donde comprobaste cada respuesta. La
 | 1 | Errores ORA- en 24 h | `script/20261123T165134Z_01-turno.script.log`<br>`script/20261123T171423Z_02-estados-pdb.script.log` | **4** en 24 h; el desglose disponible muestra solo errores de arranque/reapertura: `ORA-00800` (**8**) y `ORA-65019` (**2**); ninguno es de la aplicación; el número aislado no distingue un error esperado de uno nuevo ni dice la causa |
 | 2 | Ventana del miércoles | `spool/20261123T165748Z_01-automatizacion.spool.log` | `WEDNESDAY_WINDOW`: empieza a las **22:00** (`byhour=22`), dura **4 h**, `ENABLED=TRUE`; AutoTask `auto optimizer stats collection`, `auto space advisor` y `sql tuning advisor`, los tres `ENABLED` |
 | 3 | `V$SPPARAMETER` vs `V$PARAMETER` | `script/20261123T171210Z_02-parametros.script.log` | SPFILE **250** con `ISSPECIFIED=TRUE`; memoria **200**; sin `RESET`, el próximo arranque habría leído **250** |
-| 4 | `RESET` de `db_files` vs `processes` | `script/20261123T171210Z_02-parametros.script.log`<br>`config/20261123T171320Z_02-init_desde_spfile.ora.txt` | `db_files` no estaba fijado (`FALSE`) y no aparece en el PFILE; `processes` sí aparece como `*.processes=200`; `RESET` borra lo fijado, no devuelve un valor concreto |
+| 4 | `RESET` de `db_files` vs `processes` | `script/20261123T171210Z_02-parametros.script.log`<br>`config/20261123T171320Z_02-init_desde_spfile.ora.txt.txt` | `db_files` no estaba fijado (`FALSE`) y no aparece en el PFILE; `processes` sí aparece como `*.processes=200`; `RESET` borra lo fijado, no devuelve un valor concreto |
 | 5 | Reinicio sin estado guardado | `script/20261123T171423Z_02-estados-pdb.script.log` | `ORA-01109: database not open` al entrar por el servicio; `FREEPDB1` quedó `MOUNTED`; «Database opened» se refiere al CDB |
 | 6 | SID, SPID y evento | `script/20261124T142735Z_03-sesiones.script.log` | SID **221**, SPID **632**, evento `PL/SQL lock timer`; `MODULE=matriculas`, `ACTION=cierre-periodo`, `CLIENT_IDENTIFIER=ana.garcia@ucam` |
 | 7 | `CANCEL SQL` vs `KILL SESSION` | `script/20261124T142735Z_03-sesiones.script.log` | Tras `CANCEL`: **1** transacción abierta; tras `KILL`: **0** sesiones y la fila 101 en `ACTIVO` por el rollback |
