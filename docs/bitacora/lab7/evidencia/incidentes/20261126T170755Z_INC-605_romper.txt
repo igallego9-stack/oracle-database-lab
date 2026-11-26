@@ -1,0 +1,7 @@
+== EVIDENCIA alumno=E022 hora=2026-11-26T17:07:55Z origen=t6/INC-605_romper
+== EVIDENCIA contenedor=7f9d45f8d577 dbid=1509902213 arranque=2026-11-26T16:27:26 scn=11541018
+== INC-605 · romper · alumno E022 · semilla 22
+
+Session altered.
+
+Roto: el informe de cestas abandonadas (módulo informes) ya no es el de ayer.

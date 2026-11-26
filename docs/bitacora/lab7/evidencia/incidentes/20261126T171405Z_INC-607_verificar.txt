@@ -1,0 +1,7 @@
+== EVIDENCIA alumno=E022 hora=2026-11-26T17:14:06Z origen=t6/INC-607_verificar
+== EVIDENCIA contenedor=7f9d45f8d577 dbid=1509902213 arranque=2026-11-26T16:27:26 scn=11542797
+== INC-607 · verificar · alumno E022 · semilla 22
+OK    Incidente INC-607 roto para E022 (semilla 22) el 2026-11-26 17:11 · línea base FIXED de recorrido completo; cliente de prueba 3134
+OK    No queda ninguna línea base FIXED activa para el historial
+OK    El historial del cliente 3134 usa un índice por ID_CLIENTE
+OK    Lecturas por historial (media de 3, incluye el primer análisis; el recorrido completo pasa de 5 000): 477

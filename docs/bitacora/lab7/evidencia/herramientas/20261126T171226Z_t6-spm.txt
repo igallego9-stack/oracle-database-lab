@@ -1,0 +1,9 @@
+== EVIDENCIA alumno=E022 hora=2026-11-26T17:12:26Z origen=t6/spm
+== EVIDENCIA contenedor=7f9d45f8d577 dbid=1509902213 arranque=2026-11-26T16:27:26 scn=11542709
+== Líneas base ==
+
+SQL_HANDLE           PLAN_NAME                        ENA ACC FIX ORIGIN                       TEXTO
+-------------------- -------------------------------- --- --- --- ---------------------------- ----------------------------------
+SQL_68ec219200df8fe9 SQL_PLAN_6jv11k80dz3z995a18d93   YES YES YES MANUAL-LOAD-FROM-CURSOR-CACH SELECT /* t6_inc607_historial */ C
+                                                                  E
+

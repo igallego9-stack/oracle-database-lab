@@ -1,0 +1,3 @@
+== EVIDENCIA alumno=E022 hora=2026-11-26T17:13:59Z origen=t6/spm
+== EVIDENCIA contenedor=7f9d45f8d577 dbid=1509902213 arranque=2026-11-26T16:27:26 scn=11542788
+== Líneas base ==
