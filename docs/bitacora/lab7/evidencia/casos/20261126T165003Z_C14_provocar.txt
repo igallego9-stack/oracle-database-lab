@@ -1,0 +1,23 @@
+== EVIDENCIA alumno=E022 hora=2026-11-26T16:50:03Z origen=t6/C14_provocar
+== EVIDENCIA contenedor=7f9d45f8d577 dbid=1509902213 arranque=2026-11-26T16:27:26 scn=11530492
+
+SYS@FREE> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SYS@FREE> SET ECHO OFF SERVEROUTPUT OFF
+
+PL/SQL procedure successfully completed.
+
+System altered.
+
+== El call center abre el panel 30 veces ==
+
+PL/SQL procedure successfully completed.
+
+RESULTADO
+--------------------------------------------------------------------------------------------------------------
+Panel abierto 30 veces: 14.3 ms y 5265 lecturas lógicas por apertura
+
+1 row selected.
+
