@@ -65,3 +65,66 @@ EXEC DBMS_STATS.GATHER_TABLE_STATS('T6', 'CESTA', no_invalidate => FALSE)
 - **Propósito (para qué lo necesitaba):** quitar el bloqueo de estadísticas de CESTA y recogerlas con los datos reales
 - **Qué hace (con mis palabras; línea a línea si es SQL corto):** REESCRIBIR con tus palabras
 - **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):** incidentes/20261126T171014Z_INC-605_verificar.txt
+
+## Entrada 5
+- **Herramienta:** Claude Code (Claude Sonnet 5.5)
+- **Prompt (literal, copiado tal cual):**
+```text
+(Pegué en el chat la salida de "incidente INC-607 romper", "incidente INC-607 pistas" y "t6 spm lista inc607", y la salida del DISPLAY_SQL_PLAN_BASELINE.)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```sql
+SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY_SQL_PLAN_BASELINE(sql_handle => 'SQL_68ec219200df8fe9', plan_name => 'SQL_PLAN_6jv11k80dz3z995a18d93', format => 'BASIC +ROWS +COST'));
+```
+```bash
+t6 spm quitar SQL_68ec219200df8fe9
+```
+- **Dónde lo usé (parte, script o pregunta):** Parte G, incidente INC-607
+- **Propósito (para qué lo necesitaba):** comprobar qué plan fijaba la línea base y eliminarla
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** ESCRIBE AQUÍ con tus palabras
+- **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):** incidentes/20261126T171405Z_INC-607_verificar.txt y herramientas/20261126T171226Z_t6-spm.txt
+
+## Entrada 6
+- **Herramienta:** Claude Code (Claude Sonnet 5.5)
+- **Prompt (literal, copiado tal cual):**
+```text
+(Pegué en el chat la salida de "incidente INC-610 romper", "incidente INC-610 pistas" y de las consultas a v$system_parameter y v$parameter.)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```sql
+SELECT name, value, default_value, isdefault, ismodified, ispdb_modifiable FROM v$parameter WHERE name LIKE 'optimizer%' AND (isdefault = 'FALSE' OR ismodified <> 'FALSE');
+ALTER SYSTEM RESET optimizer_index_cost_adj SCOPE = BOTH;
+ALTER SYSTEM FLUSH SHARED_POOL;
+```
+- **Dónde lo usé (parte, script o pregunta):** Parte G, incidente INC-610
+- **Propósito (para qué lo necesitaba):** localizar el parámetro del optimizador modificado en la PDB y devolverlo a su valor por defecto
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** ESCRIBE AQUÍ con tus palabras
+- **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):** incidentes/20261126T171638Z_INC-610_verificar.txt
+
+## Entrada 7
+- **Herramienta:** Claude Code (Claude Sonnet 5.5)
+- **Prompt (literal, copiado tal cual):**
+```text
+(Pegué en el chat las salidas de los casos C01, C03, C04, C07 y C08 y le pedí ayuda para leerlas antes de contestar las preguntas.)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** no aplica; solo explicaciones de conceptos y comandos de lectura (cat de los ficheros de evidencia)
+- **Dónde lo usé (parte, script o pregunta):** preguntas de las Partes B, C y D
+- **Propósito (para qué lo necesitaba):** entender la ley de Little, la espera resmgr:cpu quantum, CURSOR_SHARING = FORCE, la política de áreas de trabajo, la conversión implícita TO_NUMBER y las estadísticas extendidas
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** ESCRIBE AQUÍ con tus palabras
+- **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):** no aplica; las respuestas citan los ficheros de casos/
+
+## Entrada 8
+- **Herramienta:** Claude Code (Claude Sonnet 5.5)
+- **Prompt (literal, copiado tal cual):**
+```text
+(Pegué en el chat la salida de la verificación final con 5 FALLO y la lista git ls-files.)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+for f in <los cuatro ficheros .ora>; do git mv "$f" "$f.txt"; done
+sed -i 's#config/20261123T171320Z_02-init_desde_spfile\.ora#config/20261123T171320Z_02-init_desde_spfile.ora.txt#' docs/bitacora/lab6-respuestas.md
+```
+- **Dónde lo usé (parte, script o pregunta):** Parte H, verificación final
+- **Propósito (para qué lo necesitaba):** que la comprobación "archivos de la base o trazas en Git" dejase de fallar por cuatro ficheros .ora de los Labs 4 y 6
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** ESCRIBE AQUÍ con tus palabras
+- **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):** evidencia/09-verificacion-final.txt (la versión final)
