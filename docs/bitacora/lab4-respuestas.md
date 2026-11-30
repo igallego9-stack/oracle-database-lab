@@ -245,7 +245,7 @@ Además sirve para recuperación: si el SPFILE se corrompe, se puede arrancar co
 `STARTUP PFILE='/ruta/initFREE_lab4.ora'` y reconstruir el SPFILE con
 `CREATE SPFILE FROM PFILE='...'`. Evidencia:
 `script/20261024T111340Z_07-pfile.script.log`, líneas 1–3 (PFILE de 32 líneas versionado);
-`config/initFREE_lab4.ora`; y `config/initFREE_lab4_memoria.ora` para el experimento de memoria.
+`config/initFREE_lab4.ora.txt`; y `config/initFREE_lab4_memoria.ora.txt` para el experimento de memoria.
 
 ## 8.1.5 Memoria y procesos
 

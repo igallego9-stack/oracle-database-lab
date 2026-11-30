@@ -1,0 +1,12 @@
+== EVIDENCIA alumno=E022 hora=2026-11-26T17:08:53Z origen=t6/top
+== EVIDENCIA contenedor=7f9d45f8d577 dbid=1509902213 arranque=2026-11-26T16:27:26 scn=11542454
+== Top 5 sentencias por elapsed (filtro: -) ==
+
+SQL_ID         PLAN_HASH       EJEC SEG_TOTAL    MS_EJEC  GETS_EJEC FILAS_EJEC TEXTO
+------------- ---------- ---------- --------- ---------- ---------- ---------- ------------------------------------------
+fprubt9jp5phs   51708485         22       1.8       80.9          3          1  update atsk$_schedule_control set mrct_ta
+8hn59jfgw00y7 1767728868         40       0.4       11.2       2709          1 SELECT /* t6_c18_pendientes */ COUNT(*), S
+b39m8n96gxk7c          0          3       0.4      145.2       4457          0 call dbms_autotask_prvt.run_autotask ( :0,
+ampw9ddqufjd3          0          1       0.4      400.0      12329          1 begin /*KAPI:capture*/ dbms_auto_index_int
+2sxqgx5hx76qr 3312420081       8698       0.3        0.0          3         15 select /*+ rule */ bucket, endpoint, col#,
+-- Siguiente paso: «t6 plan SQL_ID» para ver el plan real de la que más pesa.
