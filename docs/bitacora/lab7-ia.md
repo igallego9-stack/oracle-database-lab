@@ -23,7 +23,7 @@ Tengo que hacer este laboratorio "C:\Users\Irene\Downloads\P2_Lab7_v1.0_Estudian
 - **Código recibido (el fragmento, o la ruta del archivo donde está):** no aplica (solo lectura del repositorio)
 - **Dónde lo usé (parte, script o pregunta):** estado general del laboratorio tras OpenCode
 - **Propósito (para qué lo necesitaba):** saber en qué caso me había quedado (C12, fase solucionar)
-- **Qué hace (con mis palabras; línea a línea si es SQL corto):** REESCRIBIR: revisó la rama, las evidencias y las respuestas para ver qué faltaba
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** OpenCode empezó a ayudarme a hacer el laboratorio y se paró en el caso C12: llegó a decirme como solucionar (la cuarta de seis fases) y no hice ni validar ni observar. Yo revisé los ficheros de evidencia y el repositorio para averiguarlo.
 - **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):** no aplica
 
 ## Entrada 3
@@ -47,15 +47,13 @@ incidente --mios
 ```
 - **Dónde lo usé (parte, script o pregunta):** Partes E y F (casos C12, C13, C14, C17, C18) y comienzo de la Parte G
 - **Propósito (para qué lo necesitaba):** ejecutar las fases de cada caso en el orden de la guía; volver a ejecutar C12 completo porque validar falló al haberse expulsado de la shared pool las sentencias que medía
-- **Qué hace (con mis palabras; línea a línea si es SQL corto):** REESCRIBIR: son las órdenes del kit scripts/t6 que provocan, miden, solucionan, validan y observan cada caso; yo ejecuté todo en mi terminal y los commits los hice yo
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** son las órdenes del kit scripts/t6 que provocan, miden, solucionan, validan y observan cada caso; yo ejecuté todo en mi terminal y los commits los hice yo.
 - **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):** casos/20261126T164728Z_C12_validar.txt, casos/20261126T164855Z_C13_validar.txt, casos/20261126T165010Z_C14_validar.txt, casos/20261126T170027Z_C17_validar.txt, casos/20261126T170154Z_C18_validar.txt
 
 ## Entrada 4
 - **Herramienta:** Claude Code (Claude Sonnet 5.5)
 - **Prompt (literal, copiado tal cual):**
-```text
-(pega aquí tu mensaje con la salida de incidente INC-605 pistas; el prompt literal es el que me escribiste con esa salida)
-```
+Pegué en el chat la salida de incidente INC-G05 romper, incidente INC-605 pistas y t6 estad CESTA
 - **Código recibido (el fragmento, o la ruta del archivo donde está):**
 ```sql
 EXEC DBMS_STATS.UNLOCK_TABLE_STATS('T6', 'CESTA')
@@ -63,7 +61,7 @@ EXEC DBMS_STATS.GATHER_TABLE_STATS('T6', 'CESTA', no_invalidate => FALSE)
 ```
 - **Dónde lo usé (parte, script o pregunta):** Parte G, incidente INC-605
 - **Propósito (para qué lo necesitaba):** quitar el bloqueo de estadísticas de CESTA y recogerlas con los datos reales
-- **Qué hace (con mis palabras; línea a línea si es SQL corto):** REESCRIBIR con tus palabras
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** Pegué en el chat las salidas de la terminal: Incidente INC-605 romper, incidente INC-605 pistas y t6 estad CESTA. Tambien consulte las salidas t6 top 5 y t6 plan SQL_ID.
 - **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):** incidentes/20261126T171014Z_INC-605_verificar.txt
 
 ## Entrada 5
@@ -81,7 +79,7 @@ t6 spm quitar SQL_68ec219200df8fe9
 ```
 - **Dónde lo usé (parte, script o pregunta):** Parte G, incidente INC-607
 - **Propósito (para qué lo necesitaba):** comprobar qué plan fijaba la línea base y eliminarla
-- **Qué hace (con mis palabras; línea a línea si es SQL corto):** ESCRIBE AQUÍ con tus palabras
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** Una línea base de SPM es un plan de ejecución verificado que Oracle impone a una sentencia SQL para evitar degradaciones de rendimiento, y al estar marcada como FIXED = YES, obliga al optimizador a usar exclusivamente ese plan e impide que evolucione automáticamente hacia otro mejor; en este caso concreto, la línea base tenía fijado un escaneo completo (TABLE ACCESS FULL sobre PEDIDO) con coste 1445, motivo por el cual el índice de ID_CLIENTE no se utilizaba a pesar de estar en perfecto estado, ya que las restricciones de una línea base fijada tienen prioridad absoluta y obligan al motor a descartar cualquier plan alternativo aunque sea más barato. Para arreglarlo ejecute esta "linea t6 spm quitar SQL_68ec219200df8fe9"
 - **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):** incidentes/20261126T171405Z_INC-607_verificar.txt y herramientas/20261126T171226Z_t6-spm.txt
 
 ## Entrada 6
@@ -98,7 +96,7 @@ ALTER SYSTEM FLUSH SHARED_POOL;
 ```
 - **Dónde lo usé (parte, script o pregunta):** Parte G, incidente INC-610
 - **Propósito (para qué lo necesitaba):** localizar el parámetro del optimizador modificado en la PDB y devolverlo a su valor por defecto
-- **Qué hace (con mis palabras; línea a línea si es SQL corto):** ESCRIBE AQUÍ con tus palabras
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** El parámetro optimizer_index_cost_adj ajusta porcentualmente el coste de acceso por índice frente a la lectura completa de tabla, y al estar configurado en 3400 en lugar de su valor normal (100), multiplicaba por 34 el coste de los índices haciendo que el optimizador los viera excesivamente caros y eligiera masivamente TABLE ACCESS FULL; dado que es un parámetro global, degradó a la vez múltiples consultas independientes señalando una causa común de configuración, por lo que se corrigió ejecutando ALTER SYSTEM RESET dentro de la PDB (en vez de ALTER SESSION, que solo afectaría a la conexión actual y no a toda la PBD de forma permanente) y verificando posteriormente en V$PARAMETER y en los nuevos planes de ejecución que el valor volvía a 100 y se retomaba el uso de índices.
 - **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):** incidentes/20261126T171638Z_INC-610_verificar.txt
 
 ## Entrada 7
@@ -110,7 +108,7 @@ ALTER SYSTEM FLUSH SHARED_POOL;
 - **Código recibido (el fragmento, o la ruta del archivo donde está):** no aplica; solo explicaciones de conceptos y comandos de lectura (cat de los ficheros de evidencia)
 - **Dónde lo usé (parte, script o pregunta):** preguntas de las Partes B, C y D
 - **Propósito (para qué lo necesitaba):** entender la ley de Little, la espera resmgr:cpu quantum, CURSOR_SHARING = FORCE, la política de áreas de trabajo, la conversión implícita TO_NUMBER y las estadísticas extendidas
-- **Qué hace (con mis palabras; línea a línea si es SQL corto):** ESCRIBE AQUÍ con tus palabras
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** La Ley de Little ($N = X \times R$) relaciona concurrencia ($N$), rendimiento ($X$) y tiempo de respuesta ($R$), sirviendo en C01 para demostrar matemáticamente que la lentitud se debía a la saturación por exceso de carga, lo cual se evidenció en la espera resmgr:cpu quantum, que indicaba contención pura de procesador al haber 8 sesiones activas esperando turno en solo 2 CPU; ante los problemas de compilación, CURSOR_SHARING = FORCE sustituye literales por variables bind para reutilizar planes en memoria, siendo solo un parche porque no arregla la aplicación y arriesga planes subóptimos si hay datos sesgados; finalmente, TO_NUMBER convertía implícitamente la columna de texto a número rompiendo el orden alfabético del índice B-Tree e impidiendo su uso, mientras que el grupo de columnas corrigió el error del optimizador de asumir independencia entre columnas correlacionadas aportando estadísticas conjuntas para calcular bien las filas reales.
 - **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):** no aplica; las respuestas citan los ficheros de casos/
 
 ## Entrada 8
@@ -126,5 +124,5 @@ sed -i 's#config/20261123T171320Z_02-init_desde_spfile\.ora#config/20261123T1713
 ```
 - **Dónde lo usé (parte, script o pregunta):** Parte H, verificación final
 - **Propósito (para qué lo necesitaba):** que la comprobación "archivos de la base o trazas en Git" dejase de fallar por cuatro ficheros .ora de los Labs 4 y 6
-- **Qué hace (con mis palabras; línea a línea si es SQL corto):** ESCRIBE AQUÍ con tus palabras
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** La verificación final falló porque comprobaba que no hubiera archivos .ora en el repositorio, pero estaban subidos los cuatro ficheros init*.ora de los Labs 4 y 6. Para solucionarlo, los renombré a .ora.txt usando git mv y después actualicé sus referencias en lab4-respuestas.md, lab6-respuestas.md y lab6-ia.md para que apuntaran a los nuevos nombres y no quedaran enlaces rotos.
 - **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):** evidencia/09-verificacion-final.txt (la versión final)
