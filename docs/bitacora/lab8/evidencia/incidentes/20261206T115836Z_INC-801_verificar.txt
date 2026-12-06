@@ -1,0 +1,7 @@
+== EVIDENCIA alumno=E022 hora=2026-12-06T11:58:36Z origen=t8/INC-801_verificar
+== EVIDENCIA contenedor=7f9d45f8d577 dbid=1509902213 arranque=2026-12-06T11:45:17 scn=15795401
+== INC-801 · verificar · alumno E022 · semilla 22
+OK    Incidente INC-801 roto para E022 (semilla 22) el 2026-12-06 11:58 · cuenta 122
+FALLO sesiones esperando un bloqueo de fila (enq: TX): hay '3', se esperaba '0'
+FALLO las tres transferencias de la cuenta 122 confirmadas (saldo 1000 + 15): hay '1000', se esperaba '1015'
+FALLO falta la prevención: MAX_IDLE_BLOCKER_TIME entre 1 y 30 minutos (ahora 0)
